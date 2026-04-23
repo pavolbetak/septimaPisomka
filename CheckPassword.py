@@ -6,7 +6,7 @@ def check_password(password: str) -> bool:
     small_letter = False
     capital_letter = False
     number = False
-
+    length_requirement = True if len(password) >= 8 else False
     for c in password:
         if(c.isdigit()):
             number = True
@@ -15,7 +15,7 @@ def check_password(password: str) -> bool:
         elif(c.isupper()):
             capital_letter = True
     
-    return small_letter and capital_letter and number
+    return small_letter and capital_letter and number and length_requirement
 
 
 dir = os.path.dirname(__file__)                     # Nacita cestu k suboru
